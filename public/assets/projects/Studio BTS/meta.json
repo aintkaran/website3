@@ -1,0 +1,95 @@
+{
+  "project": "Studio BTS",
+  "slug": "Studio BTS",
+  "date": "",
+  "images": [
+    {
+      "file": "DSCF6509",
+      "source": "DSCF6509.JPG",
+      "title": "DSCF6509",
+      "caption": "",
+      "credit": "",
+      "alt": "",
+      "order": 999,
+      "exif": "Camera: FUJIFILM X-T50, Lens: SIGMA 18-50mm F2.8 DC DN | Contemporary 021, Focal length: 25.9 mm (39 mm equiv.), Aperture: f/2.8, Shutter: 1/30 s, ISO: 125",
+      "width": 2400,
+      "height": 1600,
+      "webp": [
+        "web/DSCF6509-600.webp",
+        "web/DSCF6509-1200.webp",
+        "web/DSCF6509-2400.webp"
+      ],
+      "jxl": [
+        "web/DSCF6509-600.jxl",
+        "web/DSCF6509-1200.jxl",
+        "web/DSCF6509-2400.jxl"
+      ]
+    },
+    {
+      "file": "DSCF6513",
+      "source": "DSCF6513.JPG",
+      "title": "DSCF6513",
+      "caption": "",
+      "credit": "",
+      "alt": "",
+      "order": 999,
+      "exif": "Camera: FUJIFILM X-T50, Lens: SIGMA 18-50mm F2.8 DC DN | Contemporary 021, Focal length: 23 mm (35 mm equiv.), Aperture: f/2.8, Shutter: 1/180 s, ISO: 125",
+      "width": 2400,
+      "height": 1800,
+      "webp": [
+        "web/DSCF6513-600.webp",
+        "web/DSCF6513-1200.webp",
+        "web/DSCF6513-2400.webp"
+      ],
+      "jxl": [
+        "web/DSCF6513-600.jxl",
+        "web/DSCF6513-1200.jxl",
+        "web/DSCF6513-2400.jxl"
+      ]
+    },
+    {
+      "file": "DSCF6529",
+      "source": "DSCF6529.JPG",
+      "title": "DSCF6529",
+      "caption": "",
+      "credit": "",
+      "alt": "",
+      "order": 999,
+      "exif": "Camera: FUJIFILM X-T50, Lens: SIGMA 18-50mm F2.8 DC DN | Contemporary 021, Focal length: 38.6 mm (58 mm equiv.), Aperture: f/2.8, Shutter: 1/30 s, ISO: 200",
+      "width": 2400,
+      "height": 1091,
+      "webp": [
+        "web/DSCF6529-600.webp",
+        "web/DSCF6529-1200.webp",
+        "web/DSCF6529-2400.webp"
+      ],
+      "jxl": [
+        "web/DSCF6529-600.jxl",
+        "web/DSCF6529-1200.jxl",
+        "web/DSCF6529-2400.jxl"
+      ]
+    },
+    {
+      "file": "DSCF6548",
+      "source": "DSCF6548.JPG",
+      "title": "DSCF6548",
+      "caption": "",
+      "credit": "",
+      "alt": "",
+      "order": 999,
+      "exif": "Camera: FUJIFILM X-T50, Lens: SIGMA 18-50mm F2.8 DC DN | Contemporary 021, Focal length: 50 mm (75 mm equiv.), Aperture: f/2.8, Shutter: 1/60 s, ISO: 500",
+      "width": 2400,
+      "height": 1967,
+      "webp": [
+        "web/DSCF6548-600.webp",
+        "web/DSCF6548-1200.webp",
+        "web/DSCF6548-2400.webp"
+      ],
+      "jxl": [
+        "web/DSCF6548-600.jxl",
+        "web/DSCF6548-1200.jxl",
+        "web/DSCF6548-2400.jxl"
+      ]
+    }
+  ]
+}
