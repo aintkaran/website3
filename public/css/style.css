@@ -201,9 +201,14 @@ a:focus-visible, button:focus-visible {
 
 .track img {
   /* JS writes explicit width/height from the export's real aspect ratio
-     (gallery.js fitBox); the max constraints are only a pre-JS safety net. */
+     (gallery.js fitBox); the max constraints are only a pre-JS safety net.
+     object-fit: contain so a stale box (viewport changed without a resize
+     event, e.g. Android Chrome's URL bar) letterboxes the photo instead of
+     squeezing it: independent max-width/max-height clamps must never be
+     able to distort the aspect ratio. */
   max-height: var(--img-h);
   max-width: var(--img-w);
+  object-fit: contain;
   display: block;
   user-select: none;
   -webkit-user-drag: none;
