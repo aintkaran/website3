@@ -390,7 +390,7 @@ function wire(items, figs, resizeFigures) {
      and restore that same relative position in the same step (no easing, no
      re-centring - the free scroll position survives the resize). The scroll
      event browsers fire for the layout change is ignored via `settling`. */
-  addEventListener('resize', () => {
+  const reflow = () => {
     const M = max();
     const ratio = M > 0 ? vp.scrollLeft / M : 0;
     settling = true;
@@ -403,7 +403,13 @@ function wire(items, figs, resizeFigures) {
     show(cur % N);
     applyScale();
     requestAnimationFrame(() => requestAnimationFrame(() => { settling = false; }));
-  });
+  };
+  addEventListener('resize', reflow);
+  /* Android Chrome can apply or change the real viewport (URL bar show/hide,
+     the final viewport settling after load) without a window resize event;
+     visualViewport fires for those, so figure geometry never stays stale
+     there. reflow is idempotent, so double-firing is harmless. */
+  if (window.visualViewport) visualViewport.addEventListener('resize', reflow);
 
   /* Mouse drag on the strip: direct 1:1 manipulation. The strip stays
      exactly where it is released. */
@@ -688,4 +694,3 @@ init().catch(err => {
   console.error(err);
 });
 })();
-
