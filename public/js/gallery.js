@@ -129,6 +129,8 @@ async function init() {
   loadJSON('config/site.json')
     .then(applySiteText)
     .catch(err => console.warn('site.json not applied; keeping the initial page text.', err));
+  /* The blur-up previews load alongside the manifest but never hold the gallery up. */
+  const lqipReady = loadJSON('assets/projects/lqip.json').catch(() => ({}));
   const projects = await loadJSON('assets/projects/manifest.json');
 
   /* ---- Projects (from the generated manifest) ---- */
@@ -167,6 +169,9 @@ async function init() {
     img.dataset.full = `${b}-${ws[ws.length - 1]}.webp`;
     if (js.length) img.dataset.fullJxl = `${b}-${js[js.length - 1]}.jxl`;
     pic.append(src, img);
+    /* Blur-up: a ~24px preview of the photo, scaled up and blurred, sits behind
+       the image; the sharp photo fades in over it once fully decoded. */
+    it.key = m.slug + '/' + i.file;
     f.append(pic);
     /* EXIF (camera, lens, exposure) as plain text for crawlers and agents. Visually hidden for now. */
     if (i.exif) {
@@ -212,6 +217,22 @@ async function init() {
     });
   };
   resizeFigures();
+  /* Blur-up: once the previews arrive, any photo that has not finished loading
+     gets its ~24px preview behind it (scaled up and blurred) and stays
+     invisible until it is fully decoded, then fades in over the preview. */
+  lqipReady.then(lqip => figs.forEach((f, k) => {
+    const img = f.querySelector('img'), tiny = lqip[items[k % items.length].key];
+    /* The opening photo sits behind the preloader and is the LCP element, so it never waits for a fade. */
+    if (!tiny || img.loading === 'eager' || (img.complete && img.naturalWidth)) return;
+    const q = el('span', 'lqip');
+    q.style.backgroundImage = `url(${tiny})`;
+    (f.querySelector('picture') || f).prepend(q);
+    img.classList.add('blur-pending');
+    const done = () => { img.classList.remove('blur-pending'); setTimeout(() => q.remove(), 400); };
+    img.addEventListener('load', done, { once: true });
+    /* A file that fails keeps its quiet preview instead of a broken-image glyph. */
+    img.addEventListener('error', () => { img.classList.remove('blur-pending'); img.classList.add('failed'); }, { once: true });
+  }));
   wire(items, figs, resizeFigures);
 }
 
