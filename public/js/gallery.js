@@ -131,6 +131,8 @@ async function init() {
     .catch(err => console.warn('site.json not applied; keeping the initial page text.', err));
   /* The blur-up previews load alongside the manifest but never hold the gallery up. */
   const lqipReady = loadJSON('assets/projects/lqip.json').catch(() => ({}));
+  /* Same JXL check as hero-preload.js. A browser that decodes JXL picks the JXL source and renders it progressively. */
+  const jxlOk = new Promise(r => { const t = new Image(); t.onload = () => r(true); t.onerror = () => r(false); t.src = 'data:image/jxl;base64,/woIAAAMABKIAgC4AF3lEgA='; });
   const projects = await loadJSON('assets/projects/manifest.json');
 
   /* ---- Projects (from the generated manifest) ---- */
@@ -220,14 +222,15 @@ async function init() {
   /* Blur-up: once the previews arrive, any photo that has not finished loading
      gets its ~24px preview behind it (scaled up and blurred) and stays
      invisible until it is fully decoded, then fades in over the preview. */
-  lqipReady.then(lqip => figs.forEach((f, k) => {
+  Promise.all([lqipReady, jxlOk]).then(([lqip, jxl]) => figs.forEach((f, k) => {
     const img = f.querySelector('img'), tiny = lqip[items[k % items.length].key];
     /* The opening photo sits behind the preloader and is the LCP element, so it never waits for a fade. */
     if (!tiny || img.loading === 'eager' || (img.complete && img.naturalWidth)) return;
     const q = el('span', 'lqip');
     q.style.backgroundImage = `url(${tiny})`;
     (f.querySelector('picture') || f).prepend(q);
-    img.classList.add('blur-pending');
+    /* A JXL source sharpens on its own as bytes arrive, so the photo stays visible and the preview only shows until its first pixels land. Other formats stay hidden until loaded: a half-loaded WebP or JPEG looks broken. */
+    if (!(jxl && img.dataset.fullJxl)) img.classList.add('blur-pending');
     const done = () => { img.classList.remove('blur-pending'); setTimeout(() => q.remove(), 400); };
     img.addEventListener('load', done, { once: true });
     /* A file that fails keeps its quiet preview instead of a broken-image glyph. */
