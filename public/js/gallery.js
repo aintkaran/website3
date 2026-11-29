@@ -226,11 +226,12 @@ async function init() {
     const img = f.querySelector('img'), tiny = lqip[items[k % items.length].key];
     /* The opening photo sits behind the preloader and is the LCP element, so it never waits for a fade. */
     if (!tiny || img.loading === 'eager' || (img.complete && img.naturalWidth)) return;
+    /* A JXL source sharpens on its own as bytes arrive: no preview and no hiding, the browser's native progressive render is all the user sees. Other formats stay hidden until loaded over the blur, since a half-loaded WebP or JPEG looks broken. */
+    if (jxl && img.dataset.fullJxl) return;
     const q = el('span', 'lqip');
     q.style.backgroundImage = `url(${tiny})`;
     (f.querySelector('picture') || f).prepend(q);
-    /* A JXL source sharpens on its own as bytes arrive, so the photo stays visible and the preview only shows until its first pixels land. Other formats stay hidden until loaded: a half-loaded WebP or JPEG looks broken. */
-    if (!(jxl && img.dataset.fullJxl)) img.classList.add('blur-pending');
+    img.classList.add('blur-pending');
     const done = () => { img.classList.remove('blur-pending'); setTimeout(() => q.remove(), 400); };
     img.addEventListener('load', done, { once: true });
     /* A file that fails keeps its quiet preview instead of a broken-image glyph. */
